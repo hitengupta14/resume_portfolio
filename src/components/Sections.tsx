@@ -1,9 +1,10 @@
-import { motion } from 'framer-motion';
-import { achievements, education, experience, projects, skills } from '../data';
+import React from "react";
+import { motion } from "framer-motion";
+import { achievements, education, experience, projects, skills } from "../data";
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 }
+  visible: { opacity: 1, y: 0 },
 };
 
 export function Sections() {
@@ -190,24 +191,16 @@ export function Sections() {
               <li key={a}>• {a}</li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-slate-300 md:text-sm">
-            Want this portfolio to reflect your resume exactly? Edit the{' '}
-            <code className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[11px]">
-              src/data.ts
-            </code>{' '}
-            file with your real roles, projects, and skills.
-          </p>
         </motion.div>
       </Section>
     </div>
   );
 }
 
-type SectionProps = {
+type SectionProps = React.PropsWithChildren<{
   id: string;
   title: string;
-  children: React.ReactNode;
-};
+}>;
 
 function Section({ id, title, children }: SectionProps) {
   return (
@@ -225,5 +218,3 @@ function Section({ id, title, children }: SectionProps) {
     </section>
   );
 }
-
-

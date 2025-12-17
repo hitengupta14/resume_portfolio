@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,11 +8,16 @@
       name="description"
       content="Portfolio website for Hiten Gupta – showcasing projects, experience, and skills."
     />
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
   </head>
   <body class="bg-slate-950 text-slate-50">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <df-messenger
+      intent="resume_info"
+      chat-title="practice"
+      agent-id="6c5fdcea-a777-4ef3-be03-a482c03cab1c"
+      language-code="en"
+    ></df-messenger>
   </body>
 </html>
-
-
