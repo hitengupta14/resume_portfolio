@@ -1,45 +1,31 @@
-## Hiten Gupta – Portfolio
+# Hiten Gupta: portfolio
 
-Modern single-page portfolio built with **React**, **Vite**, **Tailwind CSS**, and **Framer Motion**.
+Single-page portfolio built with React, TypeScript, Vite and Tailwind CSS. The page is prerendered at build time, so its content is readable before JavaScript loads.
 
-### 1. Install & run locally
+## Run it
 
 ```bash
-cd /Users/hitengupta/resume_portfolio
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm run build      # typecheck, bundle and prerender into dist/
+npm run preview    # serve the production build
 ```
 
-Then open the printed localhost URL (default `http://localhost:5173`).
+## Change the content
 
-### 2. Customize your content
+Work history, projects, skills, timeline and links are all in `src/data.ts`. The hero introduction and the About text are in `src/components/Hero.tsx` and `src/components/About.tsx`. If your name, employer or links change, also update the metadata in `index.html`.
 
-All resume data is centralized in `src/data.ts`:
+Each item is tagged with one of five layers (interface, services, data, cloud, agents). A layer keeps the same colour everywhere; the colours are set at the top of `src/index.css`, for both themes.
 
-- **`personalInfo`**: name, title, location, email, profiles.
-- **`summary`**: short “about” paragraph.
-- **`experience`**: list of roles, companies, and bullet highlights.
-- **`projects`**: portfolio projects with tech stack and links.
-- **`skills`**: grouped skills (languages, frontend, backend, etc.).
-- **`education`** and **`achievements`**.
+Project screenshots are 1600x1000 WebP files, each with an 800-wide copy, in `src/assets/projects/`.
 
-Replace the placeholder text with details from your actual resume.
+## Deploy
 
-### 3. Build for production
+On Vercel, use build command `npm run build` and output directory `dist`. Canonical and social preview URLs use the Vercel production domain automatically. On any other host, set it at build time:
 
 ```bash
-npm run build
-npm run preview   # optional local preview of production build
+SITE_URL=https://example.com npm run build
 ```
 
-This generates a static site in the `dist` folder.
-
-### 4. Deploy
-
-Because this is a plain Vite SPA, you can deploy the `dist` folder to:
-
-- **Vercel**: create a new project, select this folder, set `npm run build` as build command and `dist` as output.
-- **Netlify**: drag-and-drop the `dist` folder or connect the repo (`npm run build`, publish directory `dist`).
-- **GitHub Pages**: push the repo and use any static hosting flow (e.g. GitHub Actions to publish `dist`).
-
-
+The typeface is Mona Sans, self-hosted under the licence in `src/assets/fonts/LICENSE`.

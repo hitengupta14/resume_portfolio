@@ -1,16 +1,26 @@
-import { Layout } from './components/Layout';
+import { About } from './components/About';
+import { Contact } from './components/Contact';
+import { Experience } from './components/Experience';
+import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { Sections } from './components/Sections';
+import { Projects } from './components/Projects';
+import { Skills } from './components/Skills';
 
-function App() {
+export default function App() {
   return (
-    <Layout>
-      <Hero />
-      <Sections />
-    </Layout>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <Experience />
+        <Projects />
+        <Skills />
+        <About />
+        <Contact />
+      </main>
+    </>
   );
 }
-
-export default App;
-
-

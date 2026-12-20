@@ -1,172 +1,295 @@
-// NOTE:
-// I couldn't reliably extract detailed text from your PDF in this environment,
-// so the content below is a structured template with sensible defaults.
-// Replace the placeholder strings with your real resume details.
+// All site content lives here. Work history and figures come from the resume;
+// project details were checked against each repository and live site.
+import gmcDetail from './assets/projects/guidemecoach-exercise.webp';
+import gmcDetailSmall from './assets/projects/guidemecoach-exercise-800.webp';
+import gmcLibrary from './assets/projects/guidemecoach-library.webp';
+import gmcLibrarySmall from './assets/projects/guidemecoach-library-800.webp';
+import ludoBoard from './assets/projects/ludo-board.webp';
+import ludoBoardSmall from './assets/projects/ludo-board-800.webp';
 
-export const personalInfo = {
-  name: "Hiten Gupta",
-  title: "Full Stack Engineer",
-  location: "Patiala, India",
-  email: "guptahiten7.hg@gmail.com",
-  linkedIn: "http://linkedin.com/in/hiten-gupta-0a3751169",
-  github: "https://github.com/hitengupta",
-  leetcode: "https://leetcode.com/u/user2247YF/",
+/** The five layers of the stack. Each keeps one colour across the whole site. */
+export const layers = {
+  interface: 'Interface',
+  services: 'Services',
+  data: 'Data and events',
+  cloud: 'Cloud and delivery',
+  agents: 'LLM agents',
+} as const;
+
+export type Layer = keyof typeof layers;
+export const layerOrder = Object.keys(layers) as Layer[];
+
+export const person = {
+  name: 'Hiten Gupta',
+  location: 'Patiala, Punjab, India',
+  email: 'guptahiten7.hg@gmail.com',
+  links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hiten-gupta-0a3751169' },
+    { label: 'GitHub', href: 'https://github.com/hitengupta14' },
+    { label: 'LeetCode', href: 'https://leetcode.com/u/user2247YF/' },
+  ],
 };
 
-export const summary =
-  "Full Stack Engineer with 4+ years building scalable microservices and web applications for enterprise clients. Expert in React, Angular, Node.js, Nest.js and containerized architectures with a track record of improving system performance and dramatically reducing deployment times. Proven technical leader experienced in mentoring junior developers and delivering high-impact digital solutions using agile methodologies.";
+export const sections = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+];
 
-export type ExperienceItem = {
-  company: string;
+export type Span = {
+  id: string;
+  name: string;
   role: string;
-  location: string;
-  period: string;
-  description: string;
-  highlights: string[];
-  tech: string[];
+  dates: string;
+  /** ISO dates. A missing end means the span is still running. */
+  start: string;
+  end?: string;
+  layers: Layer[];
+  detail: string;
+  link: { label: string; href: string };
 };
 
-export const experience: ExperienceItem[] = [
+export const timeline: Span[] = [
   {
-    company: "EXL Services",
-    role: "Assistant Manager – Full Stack Engineer",
-    location: "Hybrid",
-    period: "Aug 2025 — Present",
-    description:
-      "Leading architecture and end-to-end implementation for CXLoop, a large-scale customer experience analytics platform built with modern web and microservice technologies.",
-    highlights: [
-      "Designed a modular Nest.js microfrontend architecture improving scalability and deployment flexibility across product modules.",
-      "Built reusable UI components and optimized API communication between frontend and backend microservices, reducing API latency by 35%.",
-      "Championed code review and CI/CD process improvements that enhanced build reliability and reduced deployment errors by 50%.",
-    ],
-    tech: [
-      "Nest.js",
-      "React",
-      "Node.js",
-      "PostgreSQL",
-      "Microservices",
-      "Docker",
-    ],
+    id: 'thapar',
+    name: 'Thapar Institute',
+    role: 'B.Tech, Computer Science',
+    dates: 'Aug 2018 to Jun 2022',
+    start: '2018-08-01',
+    end: '2022-06-30',
+    layers: [],
+    detail: 'Computer Science and Engineering in Patiala. The last six months overlapped with my first engineering job.',
+    link: { label: 'Read about me', href: '#about' },
   },
   {
-    company: "SourceFuse",
-    role: "Software Engineer",
-    location: "Remote",
-    period: "Jan 2022 — Aug 2025",
-    description:
-      "Full stack engineer building enterprise microservices and customer-facing web applications for multiple client projects.",
-    highlights: [
-      "Architected 8+ microservices using Node.js and Docker, implementing Redis caching that improved response time by 40% and reduced server load by 30%.",
-      "Mentored 3 junior developers and led cross-functional teams across 5 projects, resulting in 30% faster delivery and 8.2/10 code quality scores.",
-      "Built automated CI/CD pipelines with GitHub Actions, reducing deployment time from 2 hours to 15 minutes with 90% fewer errors.",
-    ],
-    tech: [
-      "Node.js",
-      "Angular",
-      "React",
-      "PostgreSQL",
-      "Redis",
-      "Camunda BPMN",
-      "Docker",
-      "GitHub Actions",
-    ],
+    id: 'sourcefuse',
+    name: 'SourceFuse',
+    role: 'Software Engineer',
+    dates: 'Jan 2022 to Aug 2025',
+    start: '2022-01-01',
+    end: '2025-08-01',
+    layers: ['interface', 'services', 'data', 'cloud'],
+    detail: 'Angular and React apps, and more than eight Node.js microservices, across five enterprise projects.',
+    link: { label: 'See the SourceFuse work', href: '#sourcefuse' },
+  },
+  {
+    id: 'exl',
+    name: 'EXL Services',
+    role: 'Assistant Manager',
+    dates: 'Aug 2025 to now',
+    start: '2025-08-01',
+    layers: ['interface', 'services', 'data', 'cloud', 'agents'],
+    detail: 'Leading the architecture of CXLoop, a customer-experience analytics platform, and testing and tracing LLM agents.',
+    link: { label: 'See the EXL work', href: '#exl' },
+  },
+  {
+    id: 'guidemecoach',
+    name: 'GuideMeCoach',
+    role: 'Personal project',
+    dates: 'Jan to Feb 2026',
+    start: '2026-01-14',
+    end: '2026-02-22',
+    layers: ['interface', 'services', 'data', 'agents'],
+    detail: 'A training platform with an exercise library and an AI planner that works around injuries and equipment.',
+    link: { label: 'See GuideMeCoach', href: '#guidemecoach' },
+  },
+  {
+    id: 'ludo',
+    name: 'Ludo',
+    role: 'Personal project',
+    dates: 'Aug 2026',
+    start: '2026-08-18',
+    end: '2026-08-20',
+    layers: ['interface', 'data'],
+    detail: 'Online multiplayer Ludo where the database, not the browser, rolls the dice.',
+    link: { label: 'See Ludo', href: '#ludo' },
   },
 ];
 
+export type Job = {
+  id: string;
+  company: string;
+  role: string;
+  dates: string;
+  mode: string;
+  summary: string;
+  work: { layer: Layer; text: string }[];
+  /** Percentage removed from the starting point. */
+  results: { label: string; cut: number; how: string }[];
+  note?: string;
+};
+
+export const jobs: Job[] = [
+  {
+    id: 'exl',
+    company: 'EXL Services',
+    role: 'Assistant Manager',
+    dates: 'Aug 2025 to now',
+    mode: 'Hybrid',
+    summary:
+      'I lead the architecture and delivery of CXLoop, a large-scale customer-experience analytics platform, and work on how we test and observe LLM agents.',
+    work: [
+      { layer: 'agents', text: 'Integrated Promptfoo red teaming into an internal app that runs prompt injection, jailbreak and PII leakage suites against multiple agents.' },
+      { layer: 'agents', text: 'Set up Arize Phoenix tracing and evals, so failed runs and weak responses surface.' },
+      { layer: 'interface', text: 'Designed CXLoop’s React micro-frontends and built its shared component library, so modules deploy independently.' },
+      { layer: 'cloud', text: 'Shipped services on Cloud Run, Cloud Functions, and AWS Lambda with API Gateway, with CloudTrail auditing.' },
+      { layer: 'services', text: 'Built proofs of concept with Strapi and RCS Business Messaging for upcoming features.' },
+    ],
+    results: [{ label: 'API latency', cut: 35, how: 'by optimizing calls between the frontend and its services' }],
+  },
+  {
+    id: 'sourcefuse',
+    company: 'SourceFuse',
+    role: 'Software Engineer',
+    dates: 'Jan 2022 to Aug 2025',
+    mode: 'Remote',
+    summary: 'I built web applications and the services behind them for five enterprise projects, and mentored newer engineers along the way.',
+    work: [
+      { layer: 'services', text: 'Architected more than eight production microservices in Node.js and Docker.' },
+      { layer: 'interface', text: 'Built Angular and React applications alongside those services.' },
+      { layer: 'data', text: 'Automated business workflows with Camunda BPMN and Kafka event-driven integrations.' },
+    ],
+    results: [
+      { label: 'Deployment time', cut: 90, how: 'with GitHub Actions pipelines' },
+      { label: 'API response time', cut: 40, how: 'with Redis caching' },
+      { label: 'Server load', cut: 30, how: 'with the same caching layer' },
+    ],
+    note: 'Mentored three junior developers: delivery sped up by 30%, and code-quality ratings rose to 8.2 out of 10.',
+  },
+];
+
+export type Step = { layer: Layer; text: string };
+export type Shot = { label: string; alt: string; src: string; small: string };
+
 export type Project = {
+  id: string;
   name: string;
-  description: string;
-  highlights: string[];
-  tech: string[];
-  link?: string;
-  github?: string;
+  tagline: string;
+  problem: string;
+  features: string[];
+  role: string;
+  stack: string[];
+  pathTitle: string;
+  path: Step[];
+  shots: Shot[];
+  live: string;
+  code: string;
 };
 
 export const projects: Project[] = [
   {
-    name: "CXLoop (Customer Experience Analytics Platform)",
-    description:
-      "Large-scale customer experience analytics platform built with a modular Nest.js microfrontend architecture and Node.js microservices.",
-    highlights: [
-      "Own architecture decisions and end-to-end implementation for core modules, ensuring scalability and maintainability.",
-      "Implemented reusable UI components, optimized cross-microfrontend communication, and integrated analytics to improve product insights.",
+    id: 'guidemecoach',
+    name: 'GuideMeCoach',
+    tagline: 'Workout plans that account for your injuries, equipment and time.',
+    problem:
+      'Most plans assume a healthy body and a full gym. This one starts from your medical conditions and the equipment you have, and only picks from exercises an admin has approved.',
+    features: [
+      'Searchable library of 536 exercises with filters, technique notes and alternatives',
+      'Streaming AI coach, progress insights and pain-aware plan changes',
+      'Razorpay subscriptions with usage quotas on every AI feature',
+      'Admin dashboard for exercise review, analytics and system health',
     ],
-    tech: [
-      "Nest.js",
-      "React",
-      "Node.js",
-      "PostgreSQL",
-      "Microservices",
-      "Docker",
+    role: 'Sole developer, across the web app, the Expo mobile app, the API and the database.',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle', 'OpenAI API', 'React Native', 'Razorpay'],
+    pathTitle: 'How a plan gets made',
+    path: [
+      { layer: 'interface', text: 'You enter goals, equipment and medical conditions.' },
+      { layer: 'data', text: 'Saved plans and your AI quota are checked first.' },
+      { layer: 'agents', text: 'The model drafts a plan structure, without naming exercises.' },
+      { layer: 'services', text: 'The server fills it in from the approved library.' },
+    ],
+    shots: [
+      { label: 'Library', alt: 'GuideMeCoach exercise library with filters and a grid of exercise cards', src: gmcLibrary, small: gmcLibrarySmall },
+      { label: 'Exercise page', alt: 'GuideMeCoach exercise page with step-by-step instructions, equipment and benefits', src: gmcDetail, small: gmcDetailSmall },
+    ],
+    live: 'https://guide-me-coach.vercel.app',
+    code: 'https://github.com/hitengupta14/GuideMeCoach',
+  },
+  {
+    id: 'ludo',
+    name: 'Ludo',
+    tagline: 'Online multiplayer where nobody can fake a six.',
+    problem:
+      'In a browser game, anything the client decides can be tampered with. Here the rules live in Postgres functions, so the browser can only ask for a roll or a move.',
+    features: [
+      'Private rooms for two to four players, joined with a six-character code',
+      'Bots that fill empty seats, or a solo game against them',
+      'Row-level security, so only players in a room can read it',
+      'No account needed, thanks to anonymous sign-in',
+    ],
+    role: 'Sole developer, from the board interface to the game rules in SQL.',
+    stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'PL/pgSQL', 'HTML', 'CSS'],
+    pathTitle: 'What happens when you roll',
+    path: [
+      { layer: 'interface', text: 'You tap the dice. The browser sends a request, not a number.' },
+      { layer: 'services', text: 'A database function checks that it’s your turn, then rolls.' },
+      { layer: 'data', text: 'The result is saved to the game’s row.' },
+      { layer: 'interface', text: 'Supabase Realtime updates every player’s board.' },
+    ],
+    shots: [{ label: 'Board', alt: 'Ludo board midway through a four-player game, with a six rolled', src: ludoBoard, small: ludoBoardSmall }],
+    live: 'https://ludo-brown-omega.vercel.app',
+    code: 'https://github.com/hitengupta14/ludo',
+  },
+];
+
+/** Employer work that can be described but not linked. */
+export const privateWork: { name: string; text: string; path: Step[] }[] = [
+  {
+    name: 'CXLoop',
+    text: 'A large-scale customer-experience analytics platform at EXL. I lead its architecture and delivery.',
+    path: [
+      { layer: 'interface', text: 'Each product module is its own React micro-frontend.' },
+      { layer: 'interface', text: 'A shared component library keeps them consistent.' },
+      { layer: 'services', text: 'NestJS service modules sit behind them.' },
     ],
   },
   {
-    name: "Enterprise Microservices Suite",
-    description:
-      "Collection of 8+ microservices serving multiple enterprise applications, with a strong focus on performance, reliability, and observability.",
-    highlights: [
-      "Designed and implemented Node.js-based services with Redis caching and PostgreSQL, significantly improving responsiveness and reducing infrastructure load.",
-      "Introduced automated CI/CD pipelines and observability practices to improve deployment speed and confidence.",
-    ],
-    tech: [
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-      "GitHub Actions",
+    name: 'LLM agent testing app',
+    text: 'An internal EXL tool for testing multiple LLM agents from one place. I integrated the red teaming and the observability.',
+    path: [
+      { layer: 'agents', text: 'Promptfoo attacks agents with adversarial suites.' },
+      { layer: 'agents', text: 'Arize Phoenix traces the agents’ runs.' },
+      { layer: 'agents', text: 'Evals flag failures and weak responses.' },
     ],
   },
 ];
 
-export const skills = {
-  languages: ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5", "CSS3"],
-  frontend: ["React 18", "Angular 15"],
-  backend: ["Node.js", "Nest.js 13", "Express.js", "LoopBack4", "REST APIs"],
-  databases: [
-    "PostgreSQL",
-    "MongoDB",
-    "Redis",
-    "Database Design",
-    "Query Optimization",
-  ],
-  tools: [
-    "Git",
-    "GitHub",
-    "Docker",
-    "VS Code",
-    "Agile",
-    "Scrum",
-    "Sprint Planning",
-    "Backlog Grooming",
-  ],
-  other: [
-    "Technical Leadership",
-    "Team Mentoring",
-    "Microservices Architecture",
-    "Event-Driven Architecture",
-    "Webhook Systems",
-    "Design Patterns",
-    "Apache Kafka",
-    "Unit Testing",
-    "Camunda",
-    "DSA / Problem Solving (LeetCode)",
-  ],
-};
-
-export const education = [
+export const skills: { layer?: Layer; title: string; items: string[]; context: string }[] = [
   {
-    school: "Thapar Institute of Engineering & Technology",
-    degree: "B.Tech in Computer Science and Engineering",
-    location: "Patiala, India",
-    period: "Aug 2018 — Jun 2022",
-    details: [
-      "Completed a strong foundation in computer science and engineering fundamentals.",
-    ],
+    layer: 'interface',
+    title: layers.interface,
+    items: ['React', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Micro-frontends', 'Component libraries'],
+    context: 'CXLoop’s module architecture, and client apps at SourceFuse.',
   },
-];
-
-export const achievements = [
-  "Solved 100+ algorithmic problems on LeetCode with a 3-star rating, demonstrating strong problem-solving skills.",
-  'Recognized as "Top Performer" in Q3 2024 for delivering two projects ahead of schedule with zero post-deployment issues.',
+  {
+    layer: 'services',
+    title: layers.services,
+    items: ['Node.js', 'NestJS', 'Express.js', 'LoopBack 4', 'Python', 'REST APIs', 'Webhooks', 'Microservices'],
+    context: 'More than eight microservices in production.',
+  },
+  {
+    layer: 'data',
+    title: layers.data,
+    items: ['PostgreSQL', 'MongoDB', 'DynamoDB', 'SQL', 'Redis', 'Kafka', 'Camunda BPMN'],
+    context: 'Caching, query optimization and event-driven workflows.',
+  },
+  {
+    layer: 'cloud',
+    title: layers.cloud,
+    items: ['Cloud Run', 'Cloud Functions', 'Cloud SQL', 'AWS Lambda', 'API Gateway', 'CloudTrail', 'Docker', 'GitHub Actions'],
+    context: 'Containers and serverless on both GCP and AWS.',
+  },
+  {
+    layer: 'agents',
+    title: layers.agents,
+    items: ['Promptfoo', 'Arize Phoenix', 'Red teaming', 'Tracing', 'Evals'],
+    context: 'Adversarial testing and observability at EXL.',
+  },
+  {
+    title: 'From personal projects',
+    items: ['Next.js', 'React Native', 'Expo', 'Supabase', 'Drizzle', 'OpenAI API'],
+    context: 'GuideMeCoach and Ludo.',
+  },
 ];

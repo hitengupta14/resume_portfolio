@@ -1,22 +1,19 @@
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ['system-ui', 'Inter', 'ui-sans-serif', 'sans-serif']
-      },
+      fontFamily: { sans: ['"Mona Sans"', 'system-ui', 'sans-serif'] },
       colors: {
-        accent: {
-          DEFAULT: '#22d3ee'
-        }
+        base: token('base'),
+        raised: token('raised'),
+        line: token('line'),
+        ink: token('ink'),
+        soft: token('soft'),
       },
-      boxShadow: {
-        'glow-accent': '0 0 40px rgba(34, 211, 238, 0.35)'
-      }
-    }
+    },
   },
-  plugins: []
+  plugins: [],
 };
-
-
