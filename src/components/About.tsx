@@ -28,13 +28,6 @@ export function About() {
             </dd>
           </div>
           <div>
-            <dt>Recognition</dt>
-            <dd>
-              Top Performer, Q3 2024
-              <span>For delivering two projects ahead of schedule with no post-deployment issues</span>
-            </dd>
-          </div>
-          <div>
             <dt>Ways of working</dt>
             <dd>
               Agile and Scrum, unit testing, design patterns

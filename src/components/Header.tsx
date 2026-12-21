@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { person, sections } from '../data';
 import { useActiveSection } from '../hooks/useActiveSection';
+import { AskPanel } from './AskPanel';
 import { ThemeToggle } from './ThemeToggle';
 
 const ids = sections.map((s) => s.id);
@@ -49,6 +50,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-1">
+          <AskPanel />
           <ThemeToggle />
           <button
             ref={toggle}

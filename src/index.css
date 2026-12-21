@@ -134,6 +134,40 @@
   .switch:hover { @apply text-ink; }
   .switch[aria-pressed='true'] { @apply border-line bg-raised text-ink; }
 
+  /* Ask panel */
+  .ask-button { @apply mr-1 min-h-[2.75rem] rounded-lg border border-line px-4 font-semibold text-ink; transition: border-color 0.2s, background-color 0.2s; }
+  .ask-button:hover { @apply border-soft bg-raised; }
+  .ask-panel {
+    @apply m-0 overflow-hidden rounded-2xl border border-line bg-raised p-0 text-ink shadow-2xl;
+    position: fixed;
+    inset: auto 0.75rem 0.75rem auto;
+    width: min(27rem, calc(100vw - 1.5rem));
+    height: min(38rem, calc(100dvh - 1.5rem));
+    max-width: none;
+    max-height: none;
+  }
+  .ask-panel::backdrop { background: rgb(4 16 20 / 0.45); backdrop-filter: blur(2px); }
+  .ask-panel[open] { animation: rise 0.28s var(--ease); }
+  .ask-inner { @apply flex h-full flex-col; }
+  .ask-head { @apply flex items-center justify-between border-b border-line/70 py-2 pl-5 pr-2 text-lg; }
+  .ask-log { @apply flex-1 space-y-4 overflow-y-auto px-5 py-5; overscroll-behavior: contain; }
+  .ask-message { @apply max-w-[92%] leading-relaxed; }
+  .ask-message.is-site { @apply text-soft; }
+  .ask-message.is-site p { @apply text-ink; }
+  .ask-message.is-you { @apply ml-auto w-fit rounded-xl bg-line/45 px-4 py-2.5; }
+  .ask-suggestions { @apply flex flex-wrap gap-2 px-5 pb-3; }
+  .ask-suggestions button {
+    @apply min-h-[2.5rem] rounded-lg border border-line px-3 text-left text-[0.95rem] text-soft;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .ask-suggestions button:hover { @apply border-soft text-ink; }
+  .ask-form { @apply flex gap-2 border-t border-line/70 p-3; }
+  .ask-form input {
+    @apply min-h-[2.9rem] min-w-0 flex-1 rounded-[10px] border border-line bg-base/60 px-4 text-ink;
+  }
+  .ask-form input::placeholder { color: rgb(var(--soft)); }
+  .ask-form .button:disabled { @apply cursor-not-allowed opacity-50; }
+
   /* Header */
   .site-header { @apply fixed inset-x-0 top-0 z-40 px-3 pt-3; }
   .header-bar {
@@ -295,6 +329,7 @@
 @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -24px 0 -24px); } }
 @keyframes playhead { from { right: 100%; } to { right: 0; } }
 @keyframes appear { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 @media (prefers-reduced-motion: no-preference) {
   .result-bar i { transition: width 1.1s var(--ease); }
