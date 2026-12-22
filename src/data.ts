@@ -1,5 +1,7 @@
 // All site content lives here. Work history and figures come from the resume;
 // project details were checked against each repository and live site.
+import gmcHome from './assets/projects/guidemecoach-home.webp';
+import gmcHomeSmall from './assets/projects/guidemecoach-home-800.webp';
 import gmcDetail from './assets/projects/guidemecoach-exercise.webp';
 import gmcDetailSmall from './assets/projects/guidemecoach-exercise-800.webp';
 import gmcLibrary from './assets/projects/guidemecoach-library.webp';
@@ -186,9 +188,9 @@ export const projects: Project[] = [
     problem:
       'Most plans assume a healthy body and a full gym. This one starts from your medical conditions and the equipment you have, and only picks from exercises an admin has approved.',
     features: [
-      'Searchable library of 536 exercises with filters, technique notes and alternatives',
-      'Streaming AI coach, progress insights and pain-aware plan changes',
-      'Razorpay subscriptions with usage quotas on every AI feature',
+      'Searchable library of 536 exercises across 24 muscle groups, with technique notes and alternatives',
+      'A free weekly planner, and a workout log for sets, reps and weight',
+      'Premium AI plans and coach, paid once through Razorpay, with usage quotas on every AI feature',
       'Admin dashboard for exercise review, analytics and system health',
     ],
     role: 'Sole developer, across the web app, the Expo mobile app, the API and the database.',
@@ -201,8 +203,9 @@ export const projects: Project[] = [
       { layer: 'services', text: 'The server fills it in from the approved library.' },
     ],
     shots: [
-      { label: 'Library', alt: 'GuideMeCoach exercise library with filters and a grid of exercise cards', src: gmcLibrary, small: gmcLibrarySmall },
-      { label: 'Exercise page', alt: 'GuideMeCoach exercise page with step-by-step instructions, equipment and benefits', src: gmcDetail, small: gmcDetailSmall },
+      { label: 'Home', alt: 'GuideMeCoach home page: "Train with a plan you understand", with 536 exercises and 24 muscle groups', src: gmcHome, small: gmcHomeSmall },
+      { label: 'Library', alt: 'GuideMeCoach exercise library with filters, search and a grid of exercise cards', src: gmcLibrary, small: gmcLibrarySmall },
+      { label: 'Exercise page', alt: 'GuideMeCoach exercise page with numbered instructions, equipment, location and benefits', src: gmcDetail, small: gmcDetailSmall },
     ],
     live: 'https://guide-me-coach.vercel.app',
     code: 'https://github.com/hitengupta14/GuideMeCoach',
